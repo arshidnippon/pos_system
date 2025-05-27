@@ -1,0 +1,32 @@
+<!-- app/views/dashboards/index.html.erb -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+  <% @metrics.each do |key, value| %>
+    <div class="bg-white p-4 rounded-lg shadow">
+      <h3 class="font-bold text-gray-500"><%= key.to_s.titleize %></h3>
+      <p class="text-2xl font-bold">
+        <%= key.to_s.include?('sales') ? number_to_currency(value) : value %>
+      </p>
+    </div>
+  <% end %>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+  <div class="bg-white p-4 rounded-lg shadow">
+    <h3 class="font-bold mb-4">Recent Sales</h3>
+    <%= line_chart @sales_data[:daily], height: '300px' %>
+  </div>
+  
+  <div class="bg-white p-4 rounded-lg shadow">
+    <h3 class="font-bold mb-4">Low Stock Products</h3>
+    <ul class="divide-y">
+      <% @low_stock_products.each do |product| %>
+        <li class="py-2">
+          <%= link_to product.name, product, class: "hover:text-blue-600" %>
+          <span class="float-right font-bold <%= product.stock < 5 ? 'text-red-600' : 'text-yellow-600' %>">
+            <%= product.stock %> left
+          </span>
+        </li>
+      <% end %>
+    </ul>
+  </div>
+</div>

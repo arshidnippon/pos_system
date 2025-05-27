@@ -1,0 +1,21 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  name: MyString
+  description: MyText
+  price: 9.99
+  stock: 1
+  low_stock_threshold: 1
+  category: MyString
+  barcode: MyString
+  expires_at: 2025-05-27
+
+two:
+  name: MyString
+  description: MyText
+  price: 9.99
+  stock: 1
+  low_stock_threshold: 1
+  category: MyString
+  barcode: MyString
+  expires_at: 2025-05-27

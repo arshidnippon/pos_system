@@ -1,0 +1,23 @@
+<!-- app/views/inventories/check.html.erb -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+  <div>
+    <%= form_with url: scan_inventory_path, method: :post, class: "space-y-4" do |f| %>
+      <div>
+        <%= f.label :qr_data, "Scan Product QR", class: "block font-medium" %>
+        <div id="scanner-container" class="border-2 border-dashed rounded-lg p-4">
+          <video id="scanner-video" width="100%"></video>
+        </div>
+        <%= f.hidden_field :qr_data, id: "qr-data-field" %>
+      </div>
+      <%= f.submit "Process Scan", class: "btn btn-primary" %>
+    <% end %>
+  </div>
+
+  <div id="product-details" class="bg-gray-50 p-4 rounded-lg">
+    <!-- AJAX content will load here -->
+  </div>
+</div>
+
+<script>
+// Similar scanner JS as before but submits to hidden field
+</script>

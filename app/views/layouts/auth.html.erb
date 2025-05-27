@@ -1,0 +1,30 @@
+<%# app/views/layouts/auth.html.erb %>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>POS System - Auth</title>
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
+  <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+  <%= javascript_include_tag "application", "data-turbo-track": "reload", defer: true %>
+</head>
+<body class="bg-gray-50">
+  <main class="container mx-auto px-4 py-8">
+    <%= yield %>
+  </main>
+  
+  <%# Flash messages %>
+  <% if notice %>
+    <div class="fixed bottom-4 right-4 p-4 bg-green-100 text-green-700 rounded-lg">
+      <%= notice %>
+    </div>
+  <% end %>
+  <% if alert %>
+    <div class="fixed bottom-4 right-4 p-4 bg-red-100 text-red-700 rounded-lg">
+      <%= alert %>
+    </div>
+  <% end %>
+</body>
+</html>

@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  recipient: one
+  type: 
+  params: 
+  read_at: 2025-05-27 21:47:42
+
+two:
+  recipient: two
+  type: 
+  params: 
+  read_at: 2025-05-27 21:47:42
